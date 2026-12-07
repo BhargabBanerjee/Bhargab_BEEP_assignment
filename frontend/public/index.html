@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fc" />
+    <meta name="description" content="Discover fresher-friendly jobs and internships with a calmer, smarter job search." />
+    <meta name="jobfeed-api-base" content="" />
+    <title>Northstar — Find the right role, without the noise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="src/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#discover">Skip to opportunities</a>
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand" href="#top" aria-label="Northstar home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>northstar<span class="brand-period">.</span></span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+          <a href="#discover" data-view="discover" class="nav-link active">Discover jobs</a>
+          <a href="#discover" data-category="fresher" class="nav-link">Fresher jobs</a>
+          <a href="#discover" data-view="saved" class="nav-link saved-nav">Saved <span id="saved-count" class="saved-count">0</span></a>
+          <a href="#about" data-view="about" class="nav-link">About</a>
+        </nav>
+        <a href="#discover" class="nav-cta">Explore roles <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero section-shell" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> A calmer way to find your next move</div>
+          <h1 id="hero-title">Your next opportunity is <span class="gradient-text">closer than you think.</span></h1>
+          <p class="hero-lede">Discover roles that match your ambition. Explore fresher-friendly jobs, internships and career opportunities in one thoughtful place.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#discover">Explore opportunities <span aria-hidden="true">→</span></a>
+            <a class="button button-quiet" href="#how-it-works"><span class="play-icon" aria-hidden="true">▶</span> See how it works</a>
+          </div>
+          <div class="hero-proof"><div class="proof-avatars" aria-hidden="true"><span>N</span><span>↗</span><span>✳</span></div><p><strong>Less noise. More direction.</strong><br />Built for the next generation of work.</p></div>
+        </div>
+        <div class="hero-art" aria-label="Live preview of opportunities from the job feed">
+          <div class="art-glow art-glow-one"></div><div class="art-glow art-glow-two"></div>
+          <div class="float-note float-note-top"><span class="note-icon note-icon-purple">✦</span><span><strong>Made for your next move</strong><small>Fresher-friendly discovery</small></span></div>
+          <div class="preview-window">
+            <div class="preview-topbar"><div class="window-dots"><i></i><i></i><i></i></div><span>northstar / discover</span><span class="preview-live"><i></i> LIVE FEED</span></div>
+            <div class="preview-body">
+              <div class="preview-heading"><div><small>YOUR NEXT CHAPTER</small><h2>Opportunities, in focus.</h2></div><span class="preview-sparkle">✦</span></div>
+              <div class="preview-search"><span>⌕</span><span>Search by role or keyword</span><span class="preview-search-key">⌘ K</span></div>
+              <div class="preview-filter-row"><span class="preview-filter active">All roles</span><span class="preview-filter">Fresher-friendly</span><span class="preview-filter">Internships</span></div>
+              <div id="hero-job-preview" class="preview-jobs" aria-live="polite"><div class="preview-loading"><i></i><i></i><i></i></div></div>
+            </div>
+          </div>
+          <div class="float-note float-note-bottom"><span class="match-ring">✓</span><span><strong>Thoughtful by design</strong><small>Explore. Save. Take the next step.</small></span></div>
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        </div>
+      </section>
+
+      <section class="value-strip section-shell" aria-label="Product benefits">
+        <div class="value-intro"><span class="section-kicker">THE SEARCH, REIMAGINED</span><h2>Find the signal<br />in your search.</h2></div>
+        <div class="value-card"><span class="value-icon value-icon-purple">⌕</span><h3>Relevant by default</h3><p>Search roles by title and explore opportunities in the places that matter to you.</p></div>
+        <div class="value-card"><span class="value-icon value-icon-teal">✳</span><h3>Made for early careers</h3><p>See fresher-friendly roles and internships clearly, without the guesswork.</p></div>
+        <div class="value-card"><span class="value-icon value-icon-coral">↗</span><h3>Go straight to the source</h3><p>When a role feels right, continue to its original posting to learn more and apply.</p></div>
+      </section>
+
+      <section class="discovery-section" id="discover" aria-labelledby="discover-title">
+        <div class="section-shell discovery-shell">
+          <div class="discovery-heading">
+            <div><span class="section-kicker">THE OPPORTUNITY DESK</span><h2 id="discover-title">Find the right role.<br /><span class="gradient-text">Without the noise.</span></h2><p>Search the live job feed, then narrow it down to what feels right.</p></div>
+            <div class="feed-status"><span class="status-dot"></span><span id="feed-status-text">Connecting to live feed</span></div>
+          </div>
+
+          <form id="search-form" class="search-panel">
+            <label class="search-field"><span class="field-icon">⌕</span><span class="field-content"><span class="field-label">ROLE OR KEYWORD</span><input id="role-input" name="q" type="search" placeholder="e.g. data analyst" autocomplete="off" /></span></label>
+            <span class="search-divider" aria-hidden="true"></span>
+            <label class="search-field"><span class="field-icon location-icon">⌖</span><span class="field-content"><span class="field-label">PREFERRED CITY</span><select id="city-input" name="city" aria-label="Preferred city"><option value="">Any location</option><option>Bengaluru</option><option>Gurugram</option><option>Hyderabad</option><option>Mumbai</option><option>New Delhi</option><option>Pune</option><option>Remote</option></select></span></label>
+            <button class="button button-primary search-button" type="submit">Search roles <span aria-hidden="true">→</span></button>
+          </form>
+
+          <div class="discovery-layout">
+            <aside class="filter-sidebar" aria-label="Job filters">
+              <div class="filter-title-row"><h3>Refine your search</h3><button type="button" id="clear-filters" class="text-button">Clear all</button></div>
+              <div class="filter-group"><h4>Opportunity type</h4>
+                <label class="radio-option"><input type="radio" name="category" value="all" checked /><span class="custom-radio"></span><span>All opportunities</span><span class="filter-count">↗</span></label>
+                <label class="radio-option"><input type="radio" name="category" value="fresher" /><span class="custom-radio"></span><span>Fresher-friendly</span><span class="filter-count">✳</span></label>
+                <label class="radio-option"><input type="radio" name="category" value="internship" /><span class="custom-radio"></span><span>Internships</span><span class="filter-count">⌁</span></label>
+              </div>
+              <div class="filter-group filter-note"><span class="filter-note-icon">✧</span><div><strong>Built around your next step</strong><p>Experience details are shown as listed in the source posting.</p></div></div>
+              <div class="filter-sidebar-foot"><span class="shield-icon">✓</span><span>Every role links to its original source.</span></div>
+            </aside>
+
+            <div class="results-column">
+              <div class="results-toolbar"><div><h3 id="results-title">All opportunities</h3><p id="results-subtitle">Thoughtful opportunities, gathered in one place.</p></div><span id="result-count" class="result-count"></span></div>
+              <div id="job-results" class="job-results" aria-live="polite" aria-busy="true"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="how-section section-shell" id="how-it-works">
+        <div class="center-heading"><span class="section-kicker">A BETTER WAY FORWARD</span><h2>Three steps to a<br /><span class="gradient-text">more focused search.</span></h2><p>Less time sorting through listings. More time finding a role that feels right.</p></div>
+        <div class="steps-grid">
+          <article class="step-card"><div class="step-top"><span class="step-number">01</span><span class="step-illustration step-search">⌕</span></div><h3>Discover opportunities</h3><p>Start with a role, a city, or simply a sense of what you want next.</p><div class="step-line"><span></span></div></article>
+          <article class="step-card"><div class="step-top"><span class="step-number">02</span><span class="step-illustration step-filter">☷</span></div><h3>Make it yours</h3><p>Focus on fresher-friendly roles, internships, or the location you have in mind.</p><div class="step-line"><span></span></div></article>
+          <article class="step-card"><div class="step-top"><span class="step-number">03</span><span class="step-illustration step-link">↗</span></div><h3>Take the next step</h3><p>Save interesting roles and visit the original posting when you are ready.</p></article>
+        </div>
+      </section>
+
+      <section class="closing-cta section-shell" id="about">
+        <div class="cta-orb cta-orb-left"></div><div class="cta-orb cta-orb-right"></div>
+        <div class="cta-content"><span class="cta-overline"><i></i> YOUR NEXT MOVE STARTS HERE</span><h2>Stop searching everywhere.<br /><span>Start discovering smarter.</span></h2><p>A clearer path to opportunities worth your attention.</p><a class="button button-light" href="#discover">Find your next opportunity <span aria-hidden="true">→</span></a></div>
+        <div class="cta-star cta-star-one">✳</div><div class="cta-star cta-star-two">✦</div>
+      </section>
+    </main>
+
+    <footer class="site-footer section-shell"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>northstar<span class="brand-period">.</span></span></a><p>Discover more. Scroll less.</p><span class="footer-note">Opportunity details are provided by their original sources.</span><span class="copyright">© Northstar</span></footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

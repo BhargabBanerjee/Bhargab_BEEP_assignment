@@ -1,0 +1,63 @@
+name: Deploy job discovery site to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Prepare static site
+        env:
+          JOBFEED_API_URL: ${{ vars.JOBFEED_API_URL }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$JOBFEED_API_URL" =~ ^https://[^[:space:]]+$ ]]; then
+            echo "Set the repository variable JOBFEED_API_URL to the HTTPS origin of the deployed Python API." >&2
+            exit 1
+          fi
+          mkdir -p _site
+          cp -R frontend/public/. _site/
+          python - <<'PY'
+          import html
+          import os
+          from pathlib import Path
+
+          page = Path("_site/index.html")
+          content = page.read_text(encoding="utf-8")
+          marker = '<meta name="jobfeed-api-base" content="" />'
+          api_url = html.escape(os.environ["JOBFEED_API_URL"].rstrip("/"), quote=True)
+          replacement = '<meta name="jobfeed-api-base" content="' + api_url + '" />'
+          if marker not in content:
+              raise SystemExit("Could not find the job feed API URL marker in index.html")
+          page.write_text(content.replace(marker, replacement, 1), encoding="utf-8")
+          PY
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "frontend/public",
+  "functions": {
+    "api/*.py": {
+      "includeFiles": "data/jobs.json"
+    }
+  },
+  "rewrites": [
+    { "source": "/jobs", "destination": "/api/jobs" },
+    { "source": "/cities", "destination": "/api/cities" }
+  ]
+}
